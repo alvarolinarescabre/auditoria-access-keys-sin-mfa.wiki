@@ -106,7 +106,4 @@ Para verificar que tu auditor funciona:
 3. **Observa la auditoría:**
 * Ve a **CloudWatch -> Log Groups** y abre `/aws/lambda/SecOps-IAM-MFA-Auditor`.
 * Verás el log de alerta: `🚨 ALERTA: Usuario test-user creó una Access Key SIN MFA.`
-
-
-4. **Remediación (Opcional):** Si quieres llevarlo al extremo (estilo Práctica 8), podrías añadir una línea en el código Python que ejecute `iam.delete_access_key(...)` inmediatamente para inutilizar la llave recién creada.
 ---
