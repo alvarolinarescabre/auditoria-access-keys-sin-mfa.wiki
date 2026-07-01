@@ -22,7 +22,7 @@ Esta plantilla despliega la Lambda auditora y la regla que la activa.
 
 ```yaml
 AWSTemplateFormatVersion: '2010-09-09'
-Description: "Práctica 2: Auditoría de creación de Access Keys sin MFA"
+Description: "Auditoría de creación de Access Keys sin MFA"
 
 Resources:
   IAMAuditorRole:
