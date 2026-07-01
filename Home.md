@@ -61,10 +61,15 @@ Resources:
           iam = boto3.client('iam')
 
           def lambda_handler(event, context):
-              user_name = event['detail']['requestParameters']['userName']
+              try:
+                  user_name = event['detail']['requestParameters']['userName']
+              except KeyError:
+                  logger.error(f"⚠️ Evento con estructura inesperada: {event}")
+                  return {"status": "SkippedUnexpectedEvent"}
+
               # Verificar si el usuario tiene MFA
               mfa_devices = iam.list_mfa_devices(UserName=user_name)['MFADevices']
-              
+
               if not mfa_devices:
                   logger.warning(f"🚨 ALERTA: Usuario {user_name} creó una Access Key SIN MFA.")
                   # Aquí podrías añadir: iam.delete_access_key(...)
@@ -75,6 +80,7 @@ Resources:
   IAMEventRule:
     Type: 'AWS::Events::Rule'
     Properties:
+      Name: 'SecOps-IAM-MFA-Auditor-Rule'
       EventPattern:
         source: ['aws.iam']
         detail-type: ['AWS API Call via CloudTrail']
@@ -83,6 +89,14 @@ Resources:
       Targets:
         - Arn: !GetAtt IAMAuditorFunction.Arn
           Id: 'TriggerAuditor'
+
+  LambdaInvokePermission:
+    Type: 'AWS::Lambda::Permission'
+    Properties:
+      FunctionName: !Ref IAMAuditorFunction
+      Action: 'lambda:InvokeFunction'
+      Principal: 'events.amazonaws.com'
+      SourceArn: !GetAtt IAMEventRule.Arn
 ```
 2. Comando de despliegue
 Como estás creando recursos de IAM (Roles), debes añadir el flag --capabilities CAPABILITY_NAMED_IAM o AWS rechazará el stack por seguridad.
@@ -93,7 +107,8 @@ Ejecuta este comando en tu terminal:
 aws cloudformation deploy \
   --template-file iam-audit-mfa.yaml \
   --stack-name SecOps-IAM-MFA-Auditor \
-  --capabilities CAPABILITY_NAMED_IAM
+  --capabilities CAPABILITY_NAMED_IAM \
+  --region us-east-1
 ```
 ---
 
