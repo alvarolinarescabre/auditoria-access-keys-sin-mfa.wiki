@@ -83,9 +83,18 @@ Resources:
       Targets:
         - Arn: !GetAtt IAMAuditorFunction.Arn
           Id: 'TriggerAuditor'
-
 ```
+2. Comando de despliegue
+Como estás creando recursos de IAM (Roles), debes añadir el flag --capabilities CAPABILITY_NAMED_IAM o AWS rechazará el stack por seguridad.
 
+Ejecuta este comando en tu terminal:
+
+```bash
+aws cloudformation deploy \
+  --template-file iam-audit-mfa.yaml \
+  --stack-name SecOps-IAM-MFA-Auditor \
+  --capabilities CAPABILITY_NAMED_IAM
+```
 ---
 
 ## 🧪 Pruebas y Validación (Chaos Engineering)
