@@ -108,7 +108,7 @@ aws cloudformation deploy \
   --template-file iam-audit-mfa.yaml \
   --stack-name SecOps-IAM-MFA-Auditor \
   --capabilities CAPABILITY_NAMED_IAM \
-  --region us-east-1
+  --region eu-west-1
 ```
 ---
 
