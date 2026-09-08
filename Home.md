@@ -14,6 +14,8 @@ Utilizamos un flujo basado en eventos para "cazar" configuraciones inseguras:
 
 ---
 
+# NOTA IMPORTANTE: Desplegar todo en: **us-east-1**
+
 ## 🚀 Despliegue de Infraestructura como Código (IaC)
 
 ### 1. Plantilla YAML (`iam-audit-mfa.yaml`)
